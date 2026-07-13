@@ -1,16 +1,60 @@
-# React + Vite
+# 🚀 Sanket Kadam - Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern responsive portfolio website built using React.js to showcase my skills, projects, and journey as a Java Full Stack Developer.
 
-Currently, two official plugins are available:
+## 👨‍💻 About
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I am a Java Full Stack Developer focused on building scalable, secure, and user-friendly web applications using modern technologies.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Frontend
+- React.js
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- Bootstrap
+- Framer Motion
 
-## Expanding the Oxlint configuration
+### Backend Knowledge
+- Java
+- Spring Boot
+- Spring MVC
+- Hibernate
+- REST APIs
+- Microservices
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Database
+- PostgreSQL
+- MySQL
+- MongoDB
+
+### Tools
+- Git
+- GitHub
+- Postman
+- VS Code
+- IntelliJ IDEA
+
+## 📌 Featured Projects
+
+### FinNova - Digital Banking System
+A secure banking application built using React.js, Spring Boot, PostgreSQL and JWT authentication.
+
+### LearnSphere - E-Learning Platform
+An online learning platform developed using Java Spring Boot, Hibernate, JSP and PostgreSQL.
+
+## ✨ Features
+
+- Responsive design
+- Mobile-friendly layout
+- Smooth animations
+- Project showcase
+- Social media integration
+- Resume download option
+
+## 📞 Contact
+
+GitHub: https://github.com/sanket2407kadam
+
+LinkedIn: https://www.linkedin.com/in/sanket-kadam2004
