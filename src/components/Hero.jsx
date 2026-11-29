@@ -1,364 +1,116 @@
 import { motion } from "framer-motion";
+import {
+  FiArrowDown,
+  FiArrowUpRight,
+  FiDownload,
+  FiGithub,
+  FiLinkedin,
+} from "react-icons/fi";
+import { FaJava } from "react-icons/fa";
+import { SiSpringboot } from "react-icons/si";
 
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/sanket2407kadam",
+    icon: <FiGithub />,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/sanket-kadam2004",
+    icon: <FiLinkedin />,
+  },
+];
 
-function Hero(){
+function Hero() {
+  return (
+    <section className="hero section-shell" id="home">
+      <div className="hero-grid" aria-hidden="true" />
+      <div className="hero-glow hero-glow-one" aria-hidden="true" />
+      <div className="hero-glow hero-glow-two" aria-hidden="true" />
 
-return(
+      <div className="hero-content page-container">
+        <motion.div
+          className="hero-copy"
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: "easeOut" }}
+        >
+          <p className="eyebrow"><span className="eyebrow-dot" /> Java Full Stack Developer</p>
+          <h1>
+            Hi, I’m <span className="gradient-text">Sanket Kadam</span>
+            <span className="hero-heading-sub">I build for the web.</span>
+          </h1>
+          <p className="hero-description">
+            I’m a passionate Java Full Stack Developer focused on building
+            scalable, responsive, and user-friendly web applications—from
+            dependable backend systems and REST APIs to thoughtful frontend
+            experiences.
+          </p>
 
-<>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#projects">
+              View my projects <FiArrowUpRight aria-hidden="true" />
+            </a>
+            <a
+              className="button button-secondary"
+              href="/resume.pdf"
+              download="Sanket_Kadam_Resume.pdf"
+            >
+              <FiDownload aria-hidden="true" /> Download resume
+            </a>
+          </div>
 
-<style>{`
+          <div className="hero-socials" aria-label="Social profiles">
+            <span>Find me on</span>
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                aria-label={link.label}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.icon}
+              </a>
+            ))}
+          </div>
+        </motion.div>
 
-.hero{
+        <motion.div
+          className="hero-portrait-wrap"
+          initial={{ opacity: 0, scale: 0.97, x: 18 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.12, ease: "easeOut" }}
+        >
+          <div className="portrait-orbit" aria-hidden="true" />
+          <div className="portrait-card">
+            <img
+              className="hero-portrait"
+              src="/images/profile.png"
+              alt="Portrait of Sanket Kadam"
+              fetchPriority="high"
+            />
+            <div className="portrait-caption">
+              <span className="portrait-caption-mark">&lt;/&gt;</span>
+              <span>
+                <strong>Java Full Stack</strong>
+                <small>Developer</small>
+              </span>
+              <span className="portrait-caption-dot" aria-hidden="true" />
+            </div>
+          </div>
+          <div className="floating-tech-chip chip-java"><FaJava aria-hidden="true" /> Java</div>
+          <div className="floating-tech-chip chip-spring"><SiSpringboot aria-hidden="true" /> Spring Boot</div>
+        </motion.div>
+      </div>
 
-  min-height:90vh;
-
-  display:flex;
-
-  justify-content:center;
-
-  align-items:center;
-
-  padding:120px 8% 80px;
-
-  background:#f8fafc;
-
+      <a className="scroll-cue" href="#about">
+        <span>Scroll to explore</span>
+        <FiArrowDown aria-hidden="true" />
+      </a>
+    </section>
+  );
 }
-
-
-
-.hero-container{
-
-  max-width:1000px;
-
-  width:100%;
-
-  display:flex;
-
-  justify-content:center;
-
-  align-items:center;
-
-}
-
-
-
-.hero-content{
-
-  max-width:850px;
-
-  text-align:center;
-
-}
-
-
-
-.hero-content h1{
-
-  font-size:60px;
-
-  color:#2563eb;
-
-  font-weight:700;
-
-  line-height:1.2;
-
-  margin-bottom:15px;
-
-}
-
-
-
-.hero-content h2{
-
-  font-size:34px;
-
-  color:#111827;
-
-  margin-bottom:20px;
-
-}
-
-
-
-.hero-content p{
-
-  font-size:18px;
-
-  color:#4b5563;
-
-  line-height:1.8;
-
-  margin:0 auto 35px;
-
-  max-width:750px;
-
-}
-
-
-
-/* Buttons */
-
-
-.buttons{
-
-  display:flex;
-
-  justify-content:center;
-
-  align-items:center;
-
-  gap:25px;
-
-  margin-top:35px;
-
-  flex-wrap:wrap;
-
-}
-
-
-
-.btn{
-
-  width:190px;
-
-  height:52px;
-
-  display:flex;
-
-  justify-content:center;
-
-  align-items:center;
-
-  border-radius:10px;
-
-  background:#2563eb;
-
-  color:white;
-
-  font-size:16px;
-
-  font-weight:600;
-
-  text-decoration:none;
-
-  border:2px solid #2563eb;
-
-  transition:.3s;
-
-}
-
-
-
-.btn:hover{
-
-  background:#1d4ed8;
-
-  transform:translateY(-4px);
-
-}
-
-
-
-.secondary-btn{
-
-  background:white;
-
-  color:#2563eb;
-
-}
-
-
-
-.secondary-btn:hover{
-
-  background:#2563eb;
-
-  color:white;
-
-}
-
-
-
-
-
-@media(max-width:768px){
-
-
-.hero{
-
- padding:100px 5% 60px;
-
-}
-
-
-
-.hero-content h1{
-
- font-size:42px;
-
-}
-
-
-
-.hero-content h2{
-
- font-size:26px;
-
-}
-
-
-
-.hero-content p{
-
- font-size:16px;
-
-}
-
-
-
-.btn{
-
- width:240px;
-
-}
-
-
-}
-
-
-`}</style>
-
-
-
-
-
-<section className="hero" id="home">
-
-
-<div className="hero-container">
-
-
-<div className="hero-content">
-
-
-
-<motion.h1
-
-initial={{
-opacity:0,
-y:50
-}}
-
-animate={{
-opacity:1,
-y:0
-}}
-
-transition={{
-duration:0.8
-}}
-
->
-
-Hi, I'm Sanket Kadam
-
-</motion.h1>
-
-
-
-
-
-<motion.h2
-
-initial={{
-opacity:0
-}}
-
-animate={{
-opacity:1
-}}
-
-transition={{
-delay:0.4
-}}
-
->
-
-Java Full Stack Developer
-
-</motion.h2>
-
-
-
-
-
-<p>
-
-I build scalable and secure web applications using
-Java, Spring Boot, React.js, Hibernate and PostgreSQL.
-Experienced in developing REST APIs, backend systems,
-database solutions and modern full-stack applications
-with strong knowledge of OOP concepts and software development practices.
-
-</p>
-
-
-
-
-
-<div className="buttons">
-
-
-<a
-
-href="#projects"
-
-className="btn"
-
->
-
-View Projects
-
-</a>
-
-
-
-
-
-<a
-
-href="/resume.pdf"
-
-download="Sanket_Kadam_Resume.pdf"
-
-className="btn secondary-btn"
-
->
-
-Download Resume
-
-</a>
-
-
-</div>
-
-
-
-</div>
-
-
-</div>
-
-
-</section>
-
-
-</>
-
-)
-
-}
-
 
 export default Hero;

@@ -1,60 +1,31 @@
-# 🚀 Sanket Kadam - Developer Portfolio
+# Sanket Kadam — Portfolio
 
-A modern responsive portfolio website built using React.js to showcase my skills, projects, and journey as a Java Full Stack Developer.
+A responsive personal portfolio for Sanket Kadam, Java Full Stack Developer.
 
-## 👨‍💻 About
+## Run locally
 
-I am a Java Full Stack Developer focused on building scalable, secure, and user-friendly web applications using modern technologies.
+```sh
+npm install
+npm run dev
+```
 
-## 🛠️ Tech Stack
+Create a production build with `npm run build`.
 
-### Frontend
-- React.js
-- JavaScript (ES6+)
-- HTML5
-- CSS3
-- Bootstrap
-- Framer Motion
+## Project details
 
-### Backend Knowledge
-- Java
-- Spring Boot
-- Spring MVC
-- Hibernate
-- REST APIs
-- Microservices
+Portfolio sections and project information are maintained in `src/components`.
+Project GitHub and live-demo links are intentionally left blank until the real
+URLs are available; add them to the project entries in `src/components/Projects.jsx`.
 
-### Database
-- PostgreSQL
-- MySQL
-- MongoDB
+The resume is served from `public/resume.pdf`, and the profile image from
+`public/images/profile.png`. The contact form uses a `mailto:` link to open the
+visitor's default email application.
 
-### Tools
-- Git
-- GitHub
-- Postman
-- VS Code
-- IntelliJ IDEA
+Project cards use locally stored Unsplash editorial photographs as visual
+category artwork, not as screenshots of the applications. Replace them with
+actual project screenshots when those are available:
 
-## 📌 Featured Projects
-
-### FinNova - Digital Banking System
-A secure banking application built using React.js, Spring Boot, PostgreSQL and JWT authentication.
-
-### LearnSphere - E-Learning Platform
-An online learning platform developed using Java Spring Boot, Hibernate, JSP and PostgreSQL.
-
-## ✨ Features
-
-- Responsive design
-- Mobile-friendly layout
-- Smooth animations
-- Project showcase
-- Social media integration
-- Resume download option
-
-## 📞 Contact
-
-GitHub: https://github.com/sanket2407kadam
-
-LinkedIn: https://www.linkedin.com/in/sanket-kadam2004
+- [Meal photo](https://images.unsplash.com/photo-1546069901-ba9599a7e63c)
+- [Film projector photo](https://images.unsplash.com/photo-1478720568477-152d9b164e26)
+- [Books photo](https://images.unsplash.com/photo-1512820790803-83ca734da794)
+- [Retail photo](https://images.unsplash.com/photo-1441986300917-64674bd600d8)

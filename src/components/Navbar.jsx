@@ -1,376 +1,114 @@
-import { useState } from "react";
-import {
-  FaGithub,
-  FaLinkedin,
-  FaBars,
-  FaTimes
-} from "react-icons/fa";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { FiArrowUpRight, FiDownload, FiMenu, FiX } from "react-icons/fi";
 
+const navLinks = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Contact", href: "#contact" },
+];
 
-function Navbar(){
+function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("#home");
 
-const [open,setOpen] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const currentSection = navLinks
+        .map(({ href }) => document.querySelector(href))
+        .filter(Boolean)
+        .filter((section) => section.getBoundingClientRect().top <= 130)
+        .pop();
 
+      setActive(currentSection ? `#${currentSection.id}` : "#home");
+    };
 
-const closeMenu = () => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-  setOpen(false);
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    return () => document.body.classList.remove("menu-open");
+  }, [open]);
 
-};
+  const closeMenu = () => setOpen(false);
 
+  return (
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+      <nav className="nav-shell" aria-label="Main navigation">
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="Sanket Kadam, home">
+          <span className="brand-mark">SK</span>
+          <span>Sanket <span className="brand-last">Kadam</span></span>
+        </a>
 
+        <ul className="nav-links">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                className={active === link.href ? "active" : ""}
+                href={link.href}
+                onClick={closeMenu}
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-return(
+        <a className="nav-resume" href="/resume.pdf" download="Sanket_Kadam_Resume.pdf">
+          <FiDownload aria-hidden="true" />
+          <span>Resume</span>
+        </a>
 
-<>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          onClick={() => setOpen((isOpen) => !isOpen)}
+        >
+          {open ? <FiX /> : <FiMenu />}
+        </button>
+      </nav>
 
-<style>{`
-
-html{
-
-scroll-behavior:smooth;
-
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-navigation"
+            className="mobile-navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22 }}
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                className={active === link.href ? "active" : ""}
+                href={link.href}
+                onClick={closeMenu}
+              >
+                {link.name}
+                <FiArrowUpRight aria-hidden="true" />
+              </a>
+            ))}
+            <a className="mobile-resume" href="/resume.pdf" download="Sanket_Kadam_Resume.pdf">
+              <FiDownload aria-hidden="true" />
+              Download resume
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
 }
-
-
-
-.navbar{
-
-position:fixed;
-
-top:0;
-
-left:0;
-
-width:100%;
-
-z-index:1000;
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-padding:18px 8%;
-
-background:white;
-
-box-shadow:0 5px 20px rgba(0,0,0,.08);
-
-}
-
-
-
-.logo{
-
-font-size:26px;
-
-font-weight:700;
-
-color:#111827;
-
-}
-
-
-
-.logo span{
-
-color:#2563eb;
-
-}
-
-
-
-.menu{
-
-display:flex;
-
-list-style:none;
-
-gap:35px;
-
-}
-
-
-
-.menu a{
-
-text-decoration:none;
-
-color:#374151;
-
-font-weight:600;
-
-transition:.3s;
-
-}
-
-
-
-.menu a:hover{
-
-color:#2563eb;
-
-}
-
-
-
-.social{
-
-display:flex;
-
-align-items:center;
-
-gap:20px;
-
-}
-
-
-
-.social a{
-
-font-size:24px;
-
-color:#111827;
-
-transition:.3s;
-
-}
-
-
-
-.social a:hover{
-
-color:#2563eb;
-
-}
-
-
-
-.menu-btn{
-
-display:none;
-
-background:none;
-
-border:none;
-
-font-size:26px;
-
-cursor:pointer;
-
-}
-
-
-
-
-
-@media(max-width:900px){
-
-
-
-.navbar{
-
-padding:18px 5%;
-
-}
-
-
-
-.menu-btn{
-
-display:block;
-
-}
-
-
-
-.menu{
-
-position:absolute;
-
-top:70px;
-
-left:0;
-
-width:100%;
-
-background:white;
-
-flex-direction:column;
-
-align-items:center;
-
-gap:25px;
-
-padding:30px 0;
-
-transform:translateY(-150%);
-
-transition:.3s;
-
-box-shadow:0 10px 20px rgba(0,0,0,.08);
-
-}
-
-
-
-.menu.active{
-
-transform:translateY(0);
-
-}
-
-
-
-.social{
-
-display:none;
-
-}
-
-
-
-}
-
-
-
-`}</style>
-
-
-
-<nav className="navbar">
-
-
-<h2 className="logo">
-
-Sanket <span>Kadam</span>
-
-</h2>
-
-
-
-
-<ul className={open ? "menu active" : "menu"}>
-
-
-<li>
-
-<a href="#home" onClick={closeMenu}>
-Home
-</a>
-
-</li>
-
-
-<li>
-
-<a href="#about" onClick={closeMenu}>
-About
-</a>
-
-</li>
-
-
-<li>
-
-<a href="#skills" onClick={closeMenu}>
-Skills
-</a>
-
-</li>
-
-
-<li>
-
-<a href="#projects" onClick={closeMenu}>
-Projects
-</a>
-
-</li>
-
-
-<li>
-
-<a href="#contact" onClick={closeMenu}>
-Contact
-</a>
-
-</li>
-
-
-</ul>
-
-
-
-
-
-<div className="social">
-
-
-<a
-href="https://github.com/sanket2407kadam"
-target="_blank"
-rel="noreferrer"
->
-
-<FaGithub/>
-
-</a>
-
-
-
-<a
-href="https://www.linkedin.com/in/sanket-kadam2004/"
-target="_blank"
-rel="noreferrer"
->
-
-<FaLinkedin/>
-
-</a>
-
-
-</div>
-
-
-
-
-
-<button
-
-className="menu-btn"
-
-onClick={()=>setOpen(!open)}
-
->
-
-{
-
-open ?
-
-<FaTimes/>
-
-:
-
-<FaBars/>
-
-}
-
-</button>
-
-
-
-</nav>
-
-
-
-</>
-
-)
-
-}
-
 
 export default Navbar;
